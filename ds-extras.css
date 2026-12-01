@@ -4,7 +4,7 @@
   --dsx-bg:#000000;
   --color-ink:#000000;
   --dsx-moon-background-image:url("/Dollar-Store/assets/moon-earth.gif"); /* Set to none to hide. */
-  --dsx-moon-opacity:.82; /* 0-1; higher is clearer. */
+  --dsx-moon-opacity:1; /* Full clarity on the home page. */
   --dsx-background-overlay-opacity:.12; /* 0-1; lower keeps images brighter. */
   --dsx-stars-background-image:url("/Dollar-Store/assets/space-stars.gif"); /* Set to none to hide. */
   --dsx-stars-opacity:.82; /* 0-1; higher is clearer. */
@@ -111,14 +111,25 @@ body::before,body::after{
   pointer-events:none;
 }
 body::before{
-  background-image:var(--dsx-moon-background-image);
+  background-image:var(--dsx-stars-background-image);
   background-position:center;
   background-size:cover;
   background-repeat:no-repeat;
+  opacity:var(--dsx-stars-opacity);
+}
+body:has(.market-hero)::before{
+  background-image:var(--dsx-moon-background-image);
+  background-position:right center;
+  background-size:min(100vw,100vh) auto;
   opacity:var(--dsx-moon-opacity);
 }
 body::after{background-color:rgba(0,0,0,var(--dsx-background-overlay-opacity))}
+body:has(.market-hero)::after{background-color:transparent}
+@media(max-width:767px){
+  body:has(.market-hero)::before{background-size:min(72vw,56vh) auto}
+}
 #root{position:relative;z-index:1;min-height:100svh;background-color:transparent}
+.arcade-site,.console-layout{background-color:transparent}
 .card-surface,.glass-panel{
   background-color:#000000;
   background-image:linear-gradient(rgba(0,0,0,calc(var(--dsx-background-overlay-opacity) + 1 - var(--dsx-stars-opacity))),rgba(0,0,0,calc(var(--dsx-background-overlay-opacity) + 1 - var(--dsx-stars-opacity)))),var(--dsx-stars-background-image);
