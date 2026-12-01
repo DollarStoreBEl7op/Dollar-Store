@@ -4,7 +4,7 @@
   --dsx-bg:#000000;
   --color-ink:#000000;
   --dsx-moon-background-image:url("/Dollar-Store/assets/moon-earth.gif"); /* Set to none to hide. */
-  --dsx-moon-opacity:.82; /* 0-1; higher is clearer. */
+  --dsx-moon-opacity:1; /* Full clarity on the home page. */
   --dsx-background-overlay-opacity:.12; /* 0-1; lower keeps images brighter. */
   --dsx-stars-background-image:url("/Dollar-Store/assets/space-stars.gif"); /* Set to none to hide. */
   --dsx-stars-opacity:.82; /* 0-1; higher is clearer. */
@@ -84,13 +84,13 @@
 .dsx-social a svg{fill:#fff!important;color:#fff}
 
 /* Compact, responsive category cards with contained icons. */
-.dsx-category-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,9.25rem),1fr));align-items:stretch}
+.dsx-category-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));align-items:stretch}
 .dsx-category-grid>*{grid-column:span 1 / span 1;min-width:0}
-.dsx-category-grid .world-card{min-height:0;padding:.8rem;border-radius:1rem}
+.dsx-category-grid .world-card{min-height:0;padding:.7rem;border-radius:1rem}
 .dsx-category-grid .world-card>.relative.flex.h-full.min-h-40.flex-col{min-height:7.25rem}
-.dsx-category-grid .world-card .items-start.justify-between>span:first-child{width:2.1rem;height:2.1rem;border-radius:.65rem}
-.dsx-category-grid .world-card .items-start.justify-between>span:first-child svg,
-.dsx-category-grid .world-card .items-start.justify-between>span:first-child img{display:block;width:1.15rem;height:1.15rem;max-width:100%;max-height:100%;object-fit:contain}
+.dsx-category-grid .world-card .items-start.justify-between>span:first-child{width:1.9rem;height:1.9rem;border-radius:.6rem}
+.dsx-category-grid .world-card .items-start.justify-between>span:first-child svg{display:block;width:1rem;height:1rem;max-width:100%;max-height:100%;object-fit:contain}
+.dsx-category-grid .world-card .items-start.justify-between>span:first-child img{display:block;width:1rem;height:1rem;max-width:100%;max-height:100%;object-fit:contain}
 .dsx-category-grid .world-card .mt-auto.pt-6{margin-top:.55rem;padding-top:.45rem}
 .dsx-category-grid .world-card .mt-auto.pt-6 h3{font-size:.875rem;line-height:1.25}
 .dsx-category-grid .world-card .mt-auto.pt-6>p{margin-top:.25rem;font-size:.6875rem;line-height:1.25rem}
@@ -111,14 +111,25 @@ body::before,body::after{
   pointer-events:none;
 }
 body::before{
-  background-image:var(--dsx-moon-background-image);
+  background-image:var(--dsx-stars-background-image);
   background-position:center;
   background-size:cover;
   background-repeat:no-repeat;
+  opacity:var(--dsx-stars-opacity);
+}
+body:has(.market-hero)::before{
+  background-image:var(--dsx-moon-background-image);
+  background-position:right center;
+  background-size:min(100vw,100vh) auto;
   opacity:var(--dsx-moon-opacity);
 }
 body::after{background-color:rgba(0,0,0,var(--dsx-background-overlay-opacity))}
+body:has(.market-hero)::after{background-color:transparent}
+@media(max-width:767px){
+  body:has(.market-hero)::before{background-size:min(72vw,56vh) auto}
+}
 #root{position:relative;z-index:1;min-height:100svh;background-color:transparent}
+.arcade-site,.console-layout{background-color:transparent}
 .card-surface,.glass-panel{
   background-color:#000000;
   background-image:linear-gradient(rgba(0,0,0,calc(var(--dsx-background-overlay-opacity) + 1 - var(--dsx-stars-opacity))),rgba(0,0,0,calc(var(--dsx-background-overlay-opacity) + 1 - var(--dsx-stars-opacity)))),var(--dsx-stars-background-image);
