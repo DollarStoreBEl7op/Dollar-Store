@@ -68,9 +68,15 @@
 .dsx-face{filter:brightness(.72)}
 .dsx-face.dsx-cap{filter:none}
 @media(prefers-reduced-motion:reduce){.dsx-coin,.dsx-orbit{animation-duration:40s}.dsx-ticker-track{animation:none}}
-.dsx-hero-visual{grid-column:2}
+.dsx-hero-visual{grid-column:2;min-width:0;max-width:100%}
+.dsx-hero-visual>*{max-width:100%}
+.dsx-pay{width:100%}
+.dsx-cashback{width:100%;box-sizing:border-box}
 .market-hero-grid.dsx-on>.market-hero-art{display:none}
-@media(max-width:1023px){.dsx-hero-visual{grid-column:auto}}
+@media(max-width:1023px){
+  .market-hero-grid.dsx-on{grid-template-columns:minmax(0,1fr)}
+  .market-hero-grid.dsx-on>.dsx-hero-visual{grid-column:auto}
+}
 @media(max-width:1279px){.dsx-social a{width:30px;height:30px}}
 @media(max-width:480px){.dsx-pip{width:min(180px,46vw)}.dsx-creator-fab{padding:.5rem .8rem;font-size:13px}}
 
@@ -119,15 +125,12 @@ body::before{
 }
 body:has(.market-hero)::before{
   background-image:var(--dsx-moon-background-image);
-  background-position:right center;
-  background-size:min(100vw,100vh) auto;
+  background-position:center center;
+  background-size:cover;
   opacity:var(--dsx-moon-opacity);
 }
 body::after{background-color:rgba(0,0,0,var(--dsx-background-overlay-opacity))}
-body:has(.market-hero)::after{background-color:transparent}
-@media(max-width:767px){
-  body:has(.market-hero)::before{background-size:min(72vw,56vh) auto}
-}
+body:has(.market-hero)::after{background-color:rgba(0,0,0,.35)}
 #root{position:relative;z-index:1;min-height:100svh;background-color:transparent}
 .arcade-site,.console-layout{background-color:transparent}
 .card-surface,.glass-panel{
