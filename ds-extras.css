@@ -20,11 +20,13 @@
 .dsx-social a:hover{transform:translateY(-2px);border-color:var(--dsx-gold)}
 .dsx-social svg{width:18px;height:18px;fill:#fff}
 .dsx-hero-visual{display:flex;flex-direction:column;align-items:center;gap:1rem;width:100%}
-.dsx-stage{perspective:900px;width:min(280px,70vw);height:min(280px,70vw);display:grid;place-items:center}
+.dsx-stage{position:relative;isolation:isolate;perspective:900px;width:min(280px,70vw);height:min(280px,70vw);display:grid;place-items:center}
 .dsx-coin{width:70%;height:70%;position:relative;transform-style:preserve-3d;animation:dsx-spin 7s linear infinite}
-.dsx-face{position:absolute;inset:0;display:grid;place-items:center;font:900 min(190px,44vw) / 1 Georgia,serif;color:#f5c542;background:radial-gradient(circle at 35% 30%,#fff3b0,#f5c542 40%,#a77b0a 90%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;backface-visibility:visible}
+.dsx-face{position:absolute;inset:0;display:grid;place-items:center;font:900 min(190px,44vw) / 1 Georgia,serif;color:#35e88c;background:none;-webkit-text-fill-color:#35e88c;backface-visibility:visible;text-shadow:0 0 12px rgba(25,195,125,.45)}
 @keyframes dsx-spin{from{transform:rotateX(-12deg) rotateY(0)}to{transform:rotateX(-12deg) rotateY(360deg)}}
-@media(prefers-reduced-motion:reduce){.dsx-coin{animation-duration:40s}.dsx-ticker-track{animation:none}}
+.dsx-orbit{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2;animation:dsx-orbit-spin 22s linear infinite;transform-box:fill-box;transform-origin:center}
+.dsx-orbit text{fill:#51f59c;font:800 10px/1 Arial,sans-serif;letter-spacing:1.5px;filter:drop-shadow(0 0 4px rgba(25,195,125,.55))}
+@keyframes dsx-orbit-spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 .dsx-pay{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem}
 .dsx-chip{display:inline-flex;align-items:center;gap:.45rem;padding:.45rem .8rem;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-size:13px;font-weight:700;color:#fff}
 .dsx-chip i{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:12px;color:#0b1012;font-weight:900}
@@ -60,11 +62,12 @@
 .dsx-err{color:#ff6b6b;font-weight:700;font-size:13px}
 .dsx-creator-fab{position:fixed;inset-inline-start:16px;bottom:16px;z-index:70;background:var(--dsx-gold);color:#000;font-weight:900;border:0;border-radius:999px;padding:.6rem 1.1rem;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.5)}
 
-/* coin: solid extruded layers; glow on the stage so the 3D context is not flattened */
-.dsx-stage{filter:drop-shadow(0 0 22px rgba(245,197,66,.45)) drop-shadow(0 14px 16px rgba(0,0,0,.55))}
+/* Keep the 3D dollar transparent while giving its green finish a soft glow. */
+.dsx-stage{filter:drop-shadow(0 0 22px rgba(25,195,125,.28)) drop-shadow(0 14px 16px rgba(0,0,0,.45))}
 .dsx-coin{animation-duration:9s}
-.dsx-face{filter:brightness(.62);-webkit-text-fill-color:transparent}
+.dsx-face{filter:brightness(.72)}
 .dsx-face.dsx-cap{filter:none}
+@media(prefers-reduced-motion:reduce){.dsx-coin,.dsx-orbit{animation-duration:40s}.dsx-ticker-track{animation:none}}
 .dsx-hero-visual{grid-column:2}
 .market-hero-grid.dsx-on>.market-hero-art{display:none}
 @media(max-width:1023px){.dsx-hero-visual{grid-column:auto}}
@@ -116,7 +119,7 @@ body::before{
 }
 body::after{background-color:rgba(0,0,0,var(--dsx-background-overlay-opacity))}
 #root{position:relative;z-index:1;min-height:100svh;background-color:transparent}
-.card-surface,.glass-panel,.dsx-stage{
+.card-surface,.glass-panel{
   background-color:#000000;
   background-image:linear-gradient(rgba(0,0,0,calc(var(--dsx-background-overlay-opacity) + 1 - var(--dsx-stars-opacity))),rgba(0,0,0,calc(var(--dsx-background-overlay-opacity) + 1 - var(--dsx-stars-opacity)))),var(--dsx-stars-background-image);
   background-position:center;
