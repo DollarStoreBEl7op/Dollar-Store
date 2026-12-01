@@ -99,7 +99,7 @@ body:has(.market-hero) .market-hero-grid {
 @media (max-width: 767px) {
   .dsx-shooting-stars {
     width: min(48%, calc(100vw - min(72vw, 56vh) - 12px));
-    height: 32px;
+    height: 28px;
   }
 
   .dsx-shooting-star {
