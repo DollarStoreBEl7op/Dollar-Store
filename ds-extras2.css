@@ -94,3 +94,15 @@ html[dir=rtl] .dsx2-track{animation-direction:reverse}
 .dsx2-card[data-lang=en] .dsx2-ar,.dsx2-card[data-lang=ar] .dsx2-en{display:none}
 .dsx2-intro .dsx2-en,.dsx2-intro .dsx2-ar{display:none}
 html:not([dir=rtl]) .dsx2-intro .dsx2-en,html[dir=rtl] .dsx2-intro .dsx2-ar{display:inline}
+
+:root{--dsx2-bg:#000000}
+.dsx2-metrics,.dsx2-tile{
+  background-color:#000000;
+  background-image:linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.92)),url("/Dollar-Store/assets/space-stars.gif");
+  background-position:center;
+  background-size:cover;
+}
+@media(prefers-reduced-motion:reduce){
+  .dsx2-metrics{background-image:none}
+  .dsx2-tile{background-image:linear-gradient(#000000e8,#000000f2)}
+}
