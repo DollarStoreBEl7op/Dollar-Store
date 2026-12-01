@@ -40,8 +40,9 @@ function hero(){
   grid.classList.add('dsx-on');
   if($('.dsx-hero-visual',grid))return;
   var layers='';for(var z=-14;z<=14;z+=2){layers+='<span class="dsx-face'+(Math.abs(z)===14?' dsx-cap':'')+'" style="transform:translateZ('+z+'px)">$</span>'}
+  var orbit='<svg class="dsx-orbit" viewBox="0 0 300 300" aria-hidden="true"><defs><path id="dsx-orbit-path" d="M150 150m-125 0a125 125 0 1 1 250 0a125 125 0 1 1 -250 0"/></defs><text textLength="760" lengthAdjust="spacing"><textPath href="#dsx-orbit-path">DOLLAR STORE · DOLLAR STORE ·</textPath></text></svg>';
   var v=el('<div class="dsx-hero-visual">'+
-   '<div class="dsx-stage" aria-hidden="true"><div class="dsx-coin">'+layers+'</div></div>'+
+   '<div class="dsx-stage" aria-hidden="true">'+orbit+'<div class="dsx-coin">'+layers+'</div></div>'+
    '<div class="dsx-pay" aria-label="Payment methods">'+
     '<span class="dsx-chip"><i style="background:#19c37d">E</i>'+bi('E-Wallets','المحافظ الإلكترونية')+'</span>'+
     '<span class="dsx-chip"><i style="background:#7c3aed;color:#fff">I</i>InstaPay</span>'+
