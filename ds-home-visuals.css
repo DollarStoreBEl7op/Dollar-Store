@@ -1,0 +1,118 @@
+/* Homepage-only details: readable pixel branding, quiet meteors, and the pixel cursor. */
+body:has(.market-hero) .market-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+body:has(.market-hero) .market-hero-grid {
+  position: relative;
+  z-index: 1;
+}
+
+.dsx-shooting-stars {
+  position: absolute;
+  z-index: 0;
+  inset: 0 auto auto 0;
+  width: min(48%, max(0px, calc(100vw - min(100vw, 100vh) - 12px)));
+  height: min(160px, 24vh);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dsx-shooting-star {
+  position: absolute;
+  display: block;
+  width: 92px;
+  height: 3px;
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, rgba(174, 226, 255, 0.9));
+  filter: drop-shadow(0 0 4px rgba(104, 190, 255, 0.4));
+  transform: translate3d(var(--dsx-star-start-x, -80px), var(--dsx-star-start-y, 90px), 0) rotate(-30deg);
+  animation: dsx-shooting-star 18s linear infinite;
+  will-change: transform, opacity;
+}
+
+.dsx-shooting-star:nth-child(1) { left: 10%; top: 18%; animation-delay: -14s; }
+.dsx-shooting-star:nth-child(2) { left: 55%; top: 32%; animation-delay: -9.5s; }
+.dsx-shooting-star:nth-child(3) { left: 22%; top: 8%; animation-delay: -5s; }
+.dsx-shooting-star:nth-child(4) { left: 65%; top: 43%; animation-delay: -0.5s; }
+
+@keyframes dsx-shooting-star {
+  0%, 74% {
+    opacity: 0;
+    transform: translate3d(var(--dsx-star-start-x, -80px), var(--dsx-star-start-y, 90px), 0) rotate(-30deg);
+  }
+  78% { opacity: 0.62; }
+  86%, 100% {
+    opacity: 0;
+    transform: translate3d(var(--dsx-star-end-x, 170px), var(--dsx-star-end-y, -50px), 0) rotate(-30deg);
+  }
+}
+
+.arcade-site h1.market-hero-title.dsx-pixel-title {
+  max-width: 100%;
+  font-family: "Press Start 2P", "Unixel", monospace;
+  font-size: clamp(11px, 1.15vw, 16px);
+  font-weight: 400;
+  line-height: 2;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.market-hero-title.dsx-pixel-title span {
+  white-space: normal;
+}
+
+.dsx-tagline {
+  max-width: 100%;
+  margin: 0;
+  padding-inline: 8px;
+  color: #d7f7e6;
+  font-family: "Unixel", "Tajawal", sans-serif;
+  font-size: clamp(13px, 1.25vw, 16px);
+  font-weight: 600;
+  line-height: 1.8;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  body:has(.market-hero) {
+    cursor: url("/Dollar-Store/cursors/dollar-pixel-cursor.png") 27 1, auto;
+  }
+
+  body:has(.market-hero) a,
+  body:has(.market-hero) button,
+  body:has(.market-hero) [role="button"],
+  body:has(.market-hero) summary {
+    cursor: url("/Dollar-Store/cursors/dollar-pixel-cursor.png") 27 1, pointer;
+  }
+
+  body:has(.market-hero) input:not([type="button"]):not([type="submit"]),
+  body:has(.market-hero) textarea,
+  body:has(.market-hero) [contenteditable="true"] {
+    cursor: text;
+  }
+}
+
+@media (max-width: 767px) {
+  .dsx-shooting-stars {
+    width: min(48%, calc(100vw - min(72vw, 56vh) - 12px));
+    height: 28px;
+  }
+
+  .dsx-shooting-star {
+    width: 64px;
+    --dsx-star-start-x: -35px;
+    --dsx-star-start-y: 12px;
+    --dsx-star-end-x: 50px;
+    --dsx-star-end-y: -8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dsx-shooting-stars {
+    display: none;
+  }
+}
