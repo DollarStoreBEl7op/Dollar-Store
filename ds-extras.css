@@ -84,13 +84,13 @@
 .dsx-social a svg{fill:#fff!important;color:#fff}
 
 /* Compact, responsive category cards with contained icons. */
-.dsx-category-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,9.25rem),1fr));align-items:stretch}
+.dsx-category-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,8.5rem),1fr));align-items:stretch}
 .dsx-category-grid>*{grid-column:span 1 / span 1;min-width:0}
-.dsx-category-grid .world-card{min-height:0;padding:.8rem;border-radius:1rem}
+.dsx-category-grid .world-card{min-height:0;padding:.7rem;border-radius:1rem}
 .dsx-category-grid .world-card>.relative.flex.h-full.min-h-40.flex-col{min-height:7.25rem}
-.dsx-category-grid .world-card .items-start.justify-between>span:first-child{width:2.1rem;height:2.1rem;border-radius:.65rem}
+.dsx-category-grid .world-card .items-start.justify-between>span:first-child{width:1.9rem;height:1.9rem;border-radius:.6rem}
 .dsx-category-grid .world-card .items-start.justify-between>span:first-child svg,
-.dsx-category-grid .world-card .items-start.justify-between>span:first-child img{display:block;width:1.15rem;height:1.15rem;max-width:100%;max-height:100%;object-fit:contain}
+.dsx-category-grid .world-card .items-start.justify-between>span:first-child img{display:block;width:1rem;height:1rem;max-width:100%;max-height:100%;object-fit:contain}
 .dsx-category-grid .world-card .mt-auto.pt-6{margin-top:.55rem;padding-top:.45rem}
 .dsx-category-grid .world-card .mt-auto.pt-6 h3{font-size:.875rem;line-height:1.25}
 .dsx-category-grid .world-card .mt-auto.pt-6>p{margin-top:.25rem;font-size:.6875rem;line-height:1.25rem}
