@@ -4,6 +4,9 @@
 Upload the contents of this folder to the root of the site served at `/Dollar-Store/` (GitHub Pages).
 `index.html` loads `ds-extras.css` and `ds-extras.js`; nothing else needs a build step.
 
+## Pharaonic storefront styling
+`index.html` also loads `ds-pharaonic.css` and `ds-pharaonic.js` for the gold-and-stone theme and exact Arabic homepage title. Internal routes use `assets/temple-corridor.png` as a darkened fixed backdrop. The supplied pyramids/Sphinx file is a full-page screenshot rather than a clean photo, so the existing homepage artwork is retained until a standalone image is available.
+
 ## Configure (optional) — add before the overlay script in index.html
 ```html
 <script>window.DS_CONFIG={youtubeId:'YOUR_VIDEO_ID', creatorEndpoint:'https://…'}</script>

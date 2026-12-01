@@ -1,0 +1,414 @@
+:root {
+  --color-ink: #100e0b;
+  --color-surface: #17130e;
+  --color-card: #201a13;
+  --color-elevated: #2a2118;
+  --color-brand: #d7ad68;
+  --color-brand-deep: #b9853f;
+  --color-brand-soft: #f0d7a4;
+  --color-fg: #f5efe3;
+  --color-muted: #b8ad9b;
+  --color-line: #5c4931;
+  --color-line-soft: #3a3023;
+  --shadow-card: 0 16px 36px rgb(0 0 0 / 24%);
+  --dsx-gold: #d7ad68;
+  --dsx2-gold: #d7ad68;
+}
+
+html,
+body {
+  background-color: #100e0b;
+}
+
+body {
+  color: var(--color-fg);
+}
+
+body:not(:has(.market-hero))::before {
+  background-image: url("/Dollar-Store/assets/temple-corridor.png");
+  background-position: center 44%;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: 0.34;
+}
+
+body:not(:has(.market-hero))::after {
+  background-color: rgb(12 10 8 / 76%);
+}
+
+#root,
+.arcade-site,
+.console-layout {
+  background-color: transparent;
+}
+
+.arcade-site {
+  background-image: none;
+}
+
+.arcade-site::before {
+  content: none;
+}
+
+.arcade-site header {
+  border-bottom: 1px solid rgb(215 173 104 / 22%);
+  background: rgb(16 14 11 / 94%);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
+}
+
+.arcade-site header nav a,
+.arcade-site header button {
+  font-family: var(--font-sans), sans-serif;
+}
+
+.arcade-site header nav a {
+  color: #d6cbb8;
+  font-size: 13px;
+  transition: color 160ms ease;
+}
+
+.arcade-site header nav a:hover,
+.arcade-site header nav a[aria-current="page"] {
+  color: var(--color-brand-soft);
+}
+
+.market-announcement {
+  border-color: rgb(215 173 104 / 16%);
+  background: rgb(21 18 14 / 94%);
+}
+
+.market-hero {
+  position: relative;
+  padding-block: clamp(52px, 8vw, 92px);
+}
+
+.market-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.arcade-site h1.market-hero-title {
+  color: #f5efe3;
+  font-family: "Tajawal", "Manrope", sans-serif;
+  font-size: clamp(2.35rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-align: start;
+  text-wrap: balance;
+}
+
+.market-hero-title span {
+  color: var(--color-brand-soft);
+}
+
+.market-hero-copy > .section-kicker,
+.section-kicker {
+  color: var(--color-brand-soft);
+}
+
+.market-hero-copy > .section-kicker {
+  border-color: rgb(215 173 104 / 30%);
+  background: rgb(215 173 104 / 8%);
+}
+
+.status-pixel {
+  background: var(--color-brand);
+  box-shadow: 0 0 12px rgb(215 173 104 / 42%);
+}
+
+.market-hero-description,
+.market-hero-note {
+  color: #d0c5b3;
+}
+
+.arcade-button {
+  border-color: var(--color-brand);
+  border-radius: 12px;
+  box-shadow: none;
+  font-family: var(--font-sans), sans-serif;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.arcade-button:hover {
+  border-color: var(--color-brand-soft);
+  transform: translateY(-1px);
+}
+
+.product-card,
+.world-card,
+.card-surface,
+.glass-panel {
+  border: 1px solid rgb(215 173 104 / 20%);
+  border-radius: 18px;
+  background-color: rgb(29 24 18 / 94%);
+  box-shadow: var(--shadow-card);
+}
+
+.product-card {
+  overflow: hidden;
+}
+
+.product-card h3,
+.world-card h3 {
+  color: var(--color-fg);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.product-card .product-slot {
+  color: var(--color-brand-soft);
+}
+
+.product-artwork {
+  border-color: rgb(215 173 104 / 18%);
+}
+
+.product-artwork > div:first-child {
+  background-image:
+    radial-gradient(120% 100% at 18% 0%, rgb(91 66 35 / 44%) 0%, #17130e 62%, #0e0c09 100%) !important;
+}
+
+.product-artwork > div:nth-child(2) {
+  background-color: rgb(215 173 104 / 46%) !important;
+}
+
+.product-artwork > div:nth-child(3) {
+  background-color: rgb(67 119 77 / 30%) !important;
+}
+
+.product-artwork .grid-lines {
+  background-image:
+    linear-gradient(rgb(215 173 104 / 7%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(215 173 104 / 7%) 1px, transparent 1px);
+}
+
+.world-card {
+  border-color: rgb(215 173 104 / 20%);
+  background: linear-gradient(145deg, rgb(40 31 21 / 96%), rgb(23 19 14 / 96%)) !important;
+}
+
+.world-card:hover,
+.product-card:hover {
+  border-color: rgb(215 173 104 / 58%);
+}
+
+.arcade-site main [class~="border-line"][class~="bg-card"] {
+  border-color: rgb(215 173 104 / 22%);
+  background-color: rgb(29 24 18 / 94%);
+  box-shadow: var(--shadow-card);
+}
+
+.auth-terminal {
+  overflow: hidden;
+  border: 1px solid rgb(215 173 104 / 30%);
+  border-radius: 22px;
+  background: rgb(24 20 15 / 97%);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 38%);
+}
+
+.auth-terminal .terminal-top {
+  border-color: rgb(215 173 104 / 22%);
+  background: #211a12;
+  color: var(--color-brand-soft);
+}
+
+.auth-terminal > .grid > :first-child {
+  border-color: rgb(215 173 104 / 22%);
+  background-color: #19150f;
+  background-image: linear-gradient(145deg, rgb(215 173 104 / 7%), transparent 58%);
+}
+
+.auth-terminal > .grid > div:last-child {
+  background-color: #17130e;
+}
+
+.arcade-site table {
+  border-color: rgb(215 173 104 / 18%);
+}
+
+.arcade-site th {
+  color: var(--color-brand-soft);
+  background-color: rgb(215 173 104 / 7%);
+}
+
+.arcade-site td,
+.arcade-site th {
+  border-color: rgb(215 173 104 / 14%);
+}
+
+.market-footer {
+  border-color: rgb(215 173 104 / 22%);
+  background: rgb(16 14 11 / 96%);
+}
+
+.market-footer a:hover,
+.market-footer li a:hover {
+  color: var(--color-brand-soft);
+}
+
+.arcade-site input,
+.arcade-site textarea,
+.arcade-site select,
+[role="dialog"] input,
+[role="dialog"] textarea,
+[role="dialog"] select {
+  border-color: rgb(215 173 104 / 24%);
+  border-radius: 10px;
+  background: #14110d;
+  box-shadow: none;
+}
+
+.arcade-site input:focus,
+.arcade-site textarea:focus,
+.arcade-site select:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgb(215 173 104 / 15%);
+}
+
+.dsx-ticker {
+  border-color: rgb(215 173 104 / 18%);
+  background: rgb(18 15 11 / 96%);
+}
+
+.dsx-ticker span {
+  color: var(--color-brand-soft);
+}
+
+.dsx-ticker span::before {
+  color: var(--color-brand);
+}
+
+.dsx-social a {
+  border-color: rgb(215 173 104 / 24%);
+}
+
+.dsx-social a:hover {
+  border-color: var(--color-brand);
+}
+
+.dsx-chip,
+.dsx-cashback {
+  border-color: rgb(215 173 104 / 30%);
+}
+
+.dsx-cashback {
+  background: rgb(17 20 15 / 82%);
+}
+
+.dsx-cashback b {
+  color: var(--color-brand-soft);
+}
+
+.dsx-creator-fab,
+.dsx2-ex-fab {
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 999px;
+  background: #c99a56;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 28%);
+  color: #17120b;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+}
+
+.dsx2-sound {
+  border-color: rgb(215 173 104 / 55%);
+  border-radius: 50%;
+  background: #17130e;
+  color: var(--color-brand-soft);
+}
+
+.dsx2-intro {
+  background: rgb(13 11 8 / 96%);
+}
+
+.dsx2-intro .dsx2-btn {
+  border-color: var(--color-brand);
+  background: #17130e;
+  box-shadow: none;
+  color: var(--color-brand-soft);
+  font-family: "Tajawal", "Manrope", sans-serif;
+}
+
+.dsx2-intro .dsx2-btn:hover {
+  background: var(--color-brand);
+  color: #17120b;
+}
+
+.dsx2-card,
+.dsx-modal .dsx-box {
+  border-color: rgb(215 173 104 / 38%);
+  background: #1b1711;
+}
+
+.dsx2-card h2 {
+  color: var(--color-brand-soft);
+  font-family: "Tajawal", "Manrope", sans-serif;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-brand-soft);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .arcade-site header nav a {
+    font-size: 12px;
+  }
+
+  .market-hero {
+    padding-block: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  body:not(:has(.market-hero))::before {
+    background-position: center;
+    opacity: 0.22;
+  }
+
+  body:not(:has(.market-hero))::after {
+    background-color: rgb(12 10 8 / 84%);
+  }
+
+  .market-hero {
+    padding-block: 36px;
+  }
+
+  .arcade-site h1.market-hero-title {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.45;
+  }
+
+  .product-card,
+  .world-card,
+  .card-surface,
+  .glass-panel {
+    border-radius: 14px;
+  }
+
+  .market-footer-grid {
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .arcade-button:hover,
+  .dsx-social a:hover {
+    transform: none;
+  }
+}
