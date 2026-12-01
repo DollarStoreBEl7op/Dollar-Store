@@ -3,11 +3,12 @@
   --dsx-green:#19c37d;
   --dsx-bg:#000000;
   --color-ink:#000000;
+  /* Backdrop controls: set an image to none to hide it; opacity values are 0-1. */
   --dsx-moon-background-image:url("/Dollar-Store/assets/moon-earth.gif"); /* Set to none to hide. */
-  --dsx-moon-opacity:.82; /* 0-1; higher is clearer. */
-  --dsx-background-overlay-opacity:.12; /* 0-1; lower keeps images brighter. */
   --dsx-stars-background-image:url("/Dollar-Store/assets/space-stars.gif"); /* Set to none to hide. */
-  --dsx-stars-opacity:.82; /* 0-1; higher is clearer. */
+  --dsx-moon-opacity:.92; /* Moon clarity on the home page. */
+  --dsx-stars-opacity:.88; /* Star clarity on other pages. */
+  --dsx-background-overlay-opacity:.28; /* Black tint over both backdrops. */
 }
 .dsx-ticker{position:relative;z-index:60;background:linear-gradient(90deg,#0b1012,#10261c,#0b1012);border-bottom:1px solid rgba(245,197,66,.25);overflow:hidden;height:30px;display:flex;align-items:center;direction:rtl;font-family:Tajawal,serif}
 .dsx-ticker-track{display:flex;flex:none;width:max-content;gap:2.2rem;white-space:nowrap;animation:dsx-scroll 260s linear infinite;padding-inline:1rem}
@@ -84,7 +85,7 @@ html[dir=rtl] .dsx-en{display:none}
 html:not([dir=rtl]) .dsx-ar{display:none}
 .dsx-demo div{text-align:center}
 
-/* Keep the animated backdrop on its own fixed layer, behind the app. */
+/* Keep animated page backdrops fixed behind the app content. */
 html,body{background-color:#000000}
 body{position:relative;isolation:isolate;background-image:none}
 body::before,body::after{
@@ -95,20 +96,22 @@ body::before,body::after{
   pointer-events:none;
 }
 body::before{
-  background-image:var(--dsx-moon-background-image);
+  background-image:var(--dsx-stars-background-image);
   background-position:center;
   background-size:cover;
   background-repeat:no-repeat;
+  opacity:var(--dsx-stars-opacity);
+}
+body:has(.market-hero)::before{
+  background-image:var(--dsx-moon-background-image);
   opacity:var(--dsx-moon-opacity);
 }
 body::after{background-color:rgba(0,0,0,var(--dsx-background-overlay-opacity))}
 #root{position:relative;z-index:1;min-height:100svh;background-color:transparent}
+.arcade-site,.console-layout{background-color:transparent}
 .card-surface,.glass-panel,.dsx-stage{
   background-color:#000000;
   background-image:linear-gradient(rgba(0,0,0,calc(var(--dsx-background-overlay-opacity) + 1 - var(--dsx-stars-opacity))),rgba(0,0,0,calc(var(--dsx-background-overlay-opacity) + 1 - var(--dsx-stars-opacity)))),var(--dsx-stars-background-image);
   background-position:center;
   background-size:cover;
-}
-@media(prefers-reduced-motion:reduce){
-  :root{--dsx-moon-background-image:none;--dsx-stars-background-image:none}
 }
