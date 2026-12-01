@@ -1,5 +1,5 @@
 /* DOLLAR STORE — extras2: metrics board, marquee, Atari intro, explainer, ripple, sound toggle */
-:root{--dsx2-gold:#f5c542;--dsx2-green:#19c37d;--dsx2-bg:#0b1012;--dsx2-line:rgba(255,255,255,.12);
+:root{--dsx2-gold:#f5c542;--dsx2-green:#19c37d;--dsx2-bg:#000000;--dsx2-line:rgba(255,255,255,.12);
   --dsx2-pixel:"Press Start 2P","Unixel","Tajawal",monospace}
 html[dir=rtl] .dsx2-en{display:none}html:not([dir=rtl]) .dsx2-ar{display:none}
 
@@ -95,14 +95,13 @@ html[dir=rtl] .dsx2-track{animation-direction:reverse}
 .dsx2-intro .dsx2-en,.dsx2-intro .dsx2-ar{display:none}
 html:not([dir=rtl]) .dsx2-intro .dsx2-en,html[dir=rtl] .dsx2-intro .dsx2-ar{display:inline}
 
-:root{--dsx2-bg:#000000}
 .dsx2-metrics,.dsx2-tile{
   background-color:#000000;
-  background-image:linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.92)),url("/Dollar-Store/assets/space-stars.gif");
+  background-image:linear-gradient(rgba(0,0,0,calc(var(--dsx-background-overlay-opacity) + 1 - var(--dsx-stars-opacity))),rgba(0,0,0,calc(var(--dsx-background-overlay-opacity) + 1 - var(--dsx-stars-opacity)))),var(--dsx-stars-background-image);
   background-position:center;
   background-size:cover;
 }
 @media(prefers-reduced-motion:reduce){
   .dsx2-metrics{background-image:none}
-  .dsx2-tile{background-image:linear-gradient(#000000e8,#000000f2)}
+  .dsx2-tile{background-image:linear-gradient(rgba(0,0,0,.12),rgba(0,0,0,.12))}
 }

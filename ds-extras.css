@@ -1,4 +1,14 @@
-:root{--dsx-gold:#f5c542;--dsx-green:#19c37d;--dsx-bg:#0b1012}
+:root{
+  --dsx-gold:#f5c542;
+  --dsx-green:#19c37d;
+  --dsx-bg:#000000;
+  --color-ink:#000000;
+  --dsx-moon-background-image:url("/Dollar-Store/assets/moon-earth.gif"); /* Set to none to hide. */
+  --dsx-moon-opacity:.82; /* 0-1; higher is clearer. */
+  --dsx-background-overlay-opacity:.12; /* 0-1; lower keeps images brighter. */
+  --dsx-stars-background-image:url("/Dollar-Store/assets/space-stars.gif"); /* Set to none to hide. */
+  --dsx-stars-opacity:.82; /* 0-1; higher is clearer. */
+}
 .dsx-ticker{position:relative;z-index:60;background:linear-gradient(90deg,#0b1012,#10261c,#0b1012);border-bottom:1px solid rgba(245,197,66,.25);overflow:hidden;height:30px;display:flex;align-items:center;direction:rtl;font-family:Tajawal,serif}
 .dsx-ticker-track{display:flex;flex:none;width:max-content;gap:2.2rem;white-space:nowrap;animation:dsx-scroll 260s linear infinite;padding-inline:1rem}
 .dsx-ticker:hover .dsx-ticker-track{animation-play-state:paused}
@@ -74,24 +84,31 @@ html[dir=rtl] .dsx-en{display:none}
 html:not([dir=rtl]) .dsx-ar{display:none}
 .dsx-demo div{text-align:center}
 
-/* Animated page backdrop and subdued starfield surfaces. */
-:root{--color-ink:#000000;--dsx-bg:#000000}
+/* Keep the animated backdrop on its own fixed layer, behind the app. */
 html,body{background-color:#000000}
-body{
-  background-image:linear-gradient(rgba(0,0,0,.68),rgba(0,0,0,.84)),url("/Dollar-Store/assets/moon-earth.gif");
+body{position:relative;isolation:isolate;background-image:none}
+body::before,body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+}
+body::before{
+  background-image:var(--dsx-moon-background-image);
   background-position:center;
   background-size:cover;
-  background-attachment:fixed;
   background-repeat:no-repeat;
+  opacity:var(--dsx-moon-opacity);
 }
-#root{min-height:100svh;background-color:transparent}
+body::after{background-color:rgba(0,0,0,var(--dsx-background-overlay-opacity))}
+#root{position:relative;z-index:1;min-height:100svh;background-color:transparent}
 .card-surface,.glass-panel,.dsx-stage{
   background-color:#000000;
-  background-image:linear-gradient(rgba(0,0,0,.88),rgba(0,0,0,.92)),url("/Dollar-Store/assets/space-stars.gif");
+  background-image:linear-gradient(rgba(0,0,0,calc(var(--dsx-background-overlay-opacity) + 1 - var(--dsx-stars-opacity))),rgba(0,0,0,calc(var(--dsx-background-overlay-opacity) + 1 - var(--dsx-stars-opacity)))),var(--dsx-stars-background-image);
   background-position:center;
   background-size:cover;
 }
 @media(prefers-reduced-motion:reduce){
-  body{background-image:linear-gradient(#000000d9,#000000f2);background-attachment:scroll}
-  .card-surface,.glass-panel,.dsx-stage{background-image:linear-gradient(#000000e8,#000000f2)}
+  :root{--dsx-moon-background-image:none;--dsx-stars-background-image:none}
 }
