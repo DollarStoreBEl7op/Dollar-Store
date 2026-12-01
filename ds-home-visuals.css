@@ -12,8 +12,9 @@ body:has(.market-hero) .market-hero-grid {
 .dsx-shooting-stars {
   position: absolute;
   z-index: 0;
-  inset: 0 auto 0 0;
+  inset: 0 auto auto 0;
   width: min(48%, calc(100vw - min(100vw, 100vh) - 12px));
+  height: min(160px, 24vh);
   overflow: hidden;
   pointer-events: none;
 }
@@ -32,9 +33,9 @@ body:has(.market-hero) .market-hero-grid {
 }
 
 .dsx-shooting-star:nth-child(1) { left: 10%; top: 18%; animation-delay: -14s; }
-.dsx-shooting-star:nth-child(2) { left: 55%; top: 45%; animation-delay: -9.5s; }
-.dsx-shooting-star:nth-child(3) { left: 22%; top: 74%; animation-delay: -5s; }
-.dsx-shooting-star:nth-child(4) { left: 65%; top: 28%; animation-delay: -0.5s; }
+.dsx-shooting-star:nth-child(2) { left: 55%; top: 32%; animation-delay: -9.5s; }
+.dsx-shooting-star:nth-child(3) { left: 22%; top: 8%; animation-delay: -5s; }
+.dsx-shooting-star:nth-child(4) { left: 65%; top: 43%; animation-delay: -0.5s; }
 
 @keyframes dsx-shooting-star {
   0%, 74% {
@@ -98,15 +99,15 @@ body:has(.market-hero) .market-hero-grid {
 @media (max-width: 767px) {
   .dsx-shooting-stars {
     width: min(48%, calc(100vw - min(72vw, 56vh) - 12px));
-    height: clamp(250px, 43vh, 360px);
+    height: 32px;
   }
 
   .dsx-shooting-star {
     width: 64px;
     --dsx-star-start-x: -35px;
-    --dsx-star-start-y: 45px;
-    --dsx-star-end-x: 85px;
-    --dsx-star-end-y: -30px;
+    --dsx-star-start-y: 12px;
+    --dsx-star-end-x: 50px;
+    --dsx-star-end-y: -8px;
   }
 }
 
