@@ -13,6 +13,8 @@
   --shadow-card: 0 16px 36px rgb(0 0 0 / 24%);
   --dsx-gold: #d7ad68;
   --dsx2-gold: #d7ad68;
+  --ds-home-background: url("/Dollar-Store/assets/giza-night.png");
+  --ds-interior-background: url("/Dollar-Store/assets/temple-interior.png");
 }
 
 html,
@@ -24,22 +26,53 @@ body {
   color: var(--color-fg);
 }
 
-body:not(:has(.market-hero))::before {
-  background-image: url("/Dollar-Store/assets/temple-corridor.png");
-  background-position: center 44%;
+body:not(:has(.market-hero))::before,
+body:has(.market-hero)::before {
   background-repeat: no-repeat;
   background-size: cover;
-  opacity: 0.34;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body:not(:has(.market-hero))::before {
+  background-image: var(--ds-interior-background);
+  background-position: center 44%;
+  opacity: 0.56;
 }
 
 body:not(:has(.market-hero))::after {
-  background-color: rgb(12 10 8 / 76%);
+  background-color: rgb(12 10 8 / 64%);
+}
+
+body:has(.market-hero)::before {
+  background-image: var(--ds-home-background);
+  background-position: center 54%;
+  opacity: 0.94;
+}
+
+body:has(.market-hero)::after {
+  background-color: rgb(4 7 11 / 54%);
+  background-image: linear-gradient(90deg, rgb(4 7 11 / 38%), rgb(4 7 11 / 12%) 50%, rgb(4 7 11 / 38%)),
+    linear-gradient(0deg, rgb(4 7 11 / 76%), transparent 48%);
 }
 
 #root,
 .arcade-site,
 .console-layout {
   background-color: transparent;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
 }
 
 .arcade-site {
@@ -125,7 +158,10 @@ body:not(:has(.market-hero))::after {
 .arcade-button {
   border-color: var(--color-brand);
   border-radius: 12px;
-  box-shadow: none;
+  box-shadow:
+    inset 0 1px 0 rgb(255 242 211 / 22%),
+    inset 0 -3px 0 rgb(68 47 23 / 46%),
+    0 3px 0 rgb(93 67 34 / 72%);
   font-family: var(--font-sans), sans-serif;
   transition:
     background-color 160ms ease,
@@ -136,7 +172,28 @@ body:not(:has(.market-hero))::after {
 
 .arcade-button:hover {
   border-color: var(--color-brand-soft);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+}
+
+.arcade-site button,
+.console-layout button,
+.dsx-btn,
+.dsx2-guide-open {
+  border-color: rgb(215 173 104 / 48%);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 242 211 / 15%),
+    inset 0 -2px 0 rgb(42 29 15 / 52%),
+    0 3px 0 rgb(93 67 34 / 66%);
+}
+
+.arcade-site button:active,
+.console-layout button:active,
+.arcade-button:active,
+.dsx-btn:active,
+.dsx2-guide-open:active {
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 38%);
+  transform: translateY(2px);
 }
 
 .product-card,
@@ -196,6 +253,12 @@ body:not(:has(.market-hero))::after {
 .world-card:hover,
 .product-card:hover {
   border-color: rgb(215 173 104 / 58%);
+}
+
+.world-card {
+  background-image:
+    linear-gradient(145deg, rgb(215 173 104 / 7%), transparent 44%),
+    linear-gradient(325deg, rgb(16 12 8 / 22%), rgb(42 32 20 / 94%)) !important;
 }
 
 .arcade-site main [class~="border-line"][class~="bg-card"] {
@@ -305,8 +368,37 @@ body:not(:has(.market-hero))::after {
   color: var(--color-brand-soft);
 }
 
-.dsx-creator-fab,
-.dsx2-ex-fab {
+.dsx-stage {
+  filter: drop-shadow(0 0 22px rgb(215 173 104 / 28%)) drop-shadow(0 14px 16px rgb(0 0 0 / 45%));
+}
+
+.dsx-face {
+  color: #e7bd72;
+  -webkit-text-fill-color: #e7bd72;
+  text-shadow: 0 0 12px rgb(215 173 104 / 42%);
+}
+
+.dsx-face.dsx-cap {
+  color: #f0d7a4;
+  -webkit-text-fill-color: #f0d7a4;
+}
+
+.dsx-orbit text {
+  fill: #f0d7a4;
+  filter: drop-shadow(0 0 4px rgb(215 173 104 / 44%));
+}
+
+.dsx-cashback {
+  border-color: rgb(215 173 104 / 34%);
+  background: rgb(42 32 19 / 90%);
+  color: #e6d6ba;
+}
+
+.dsx-cashback b {
+  color: var(--color-brand-soft);
+}
+
+.dsx-creator-fab {
   border: 1px solid rgb(255 255 255 / 12%);
   border-radius: 999px;
   background: #c99a56;
@@ -323,23 +415,6 @@ body:not(:has(.market-hero))::after {
   color: var(--color-brand-soft);
 }
 
-.dsx2-intro {
-  background: rgb(13 11 8 / 96%);
-}
-
-.dsx2-intro .dsx2-btn {
-  border-color: var(--color-brand);
-  background: #17130e;
-  box-shadow: none;
-  color: var(--color-brand-soft);
-  font-family: "Tajawal", "Manrope", sans-serif;
-}
-
-.dsx2-intro .dsx2-btn:hover {
-  background: var(--color-brand);
-  color: #17120b;
-}
-
 .dsx2-card,
 .dsx-modal .dsx-box {
   border-color: rgb(215 173 104 / 38%);
@@ -349,6 +424,168 @@ body:not(:has(.market-hero))::after {
 .dsx2-card h2 {
   color: var(--color-brand-soft);
   font-family: "Tajawal", "Manrope", sans-serif;
+}
+
+.dsx2-tutorial {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: clamp(44px, 8vw, 92px) auto 0;
+  padding: clamp(28px, 5vw, 58px) 16px;
+  border-block: 1px solid rgb(215 173 104 / 44%);
+  background:
+    linear-gradient(rgb(12 10 8 / 86%), rgb(12 10 8 / 91%)),
+    var(--ds-interior-background) center / cover;
+  color: var(--color-fg);
+}
+
+.dsx2-tutorial-inner {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.dsx2-tutorial-kicker {
+  color: var(--color-brand-soft);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.dsx2-tutorial h2 {
+  margin: 10px 0 26px;
+  color: #fff7e8;
+  font-family: "Tajawal", "Manrope", sans-serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  line-height: 1.3;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 80%);
+}
+
+.dsx2-tutorial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  text-align: start;
+}
+
+.dsx2-tutorial-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid rgb(215 173 104 / 42%);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgb(48 37 24 / 96%), rgb(21 17 12 / 96%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 242 211 / 12%),
+    0 4px 0 rgb(67 48 26 / 72%);
+}
+
+.dsx2-tutorial-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border: 1px solid rgb(215 173 104 / 50%);
+  border-radius: 10px;
+  background: rgb(215 173 104 / 10%);
+}
+
+.dsx2-tutorial-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.dsx2-tutorial-card h3 {
+  margin: 0 0 8px;
+  color: var(--color-brand-soft);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.dsx2-tutorial-card p {
+  margin: 0;
+  color: #e2d8c8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.dsx2-tutorial-status {
+  margin: 20px auto 0;
+  color: #f0d7a4;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.dsx2-guide-open {
+  margin-top: 24px;
+  padding: 10px 18px;
+  border: 1px solid var(--color-brand);
+  background: linear-gradient(145deg, #5c4426, #261c11);
+  color: #fff3d4;
+  font-weight: 800;
+}
+
+.ds-pharaonic-impact {
+  position: fixed;
+  z-index: 2147482000;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  pointer-events: none;
+}
+
+.ds-pharaonic-impact-hammer {
+  position: absolute;
+  top: -22px;
+  right: -14px;
+  width: 38px;
+  height: 38px;
+  transform-origin: 78% 78%;
+  animation: ds-hammer-strike 360ms cubic-bezier(.2, .8, .25, 1) both;
+}
+
+.ds-pharaonic-impact-cracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(.35);
+  animation: ds-stone-crack 420ms ease-out 110ms both;
+}
+
+.ds-pharaonic-impact-cracks path {
+  fill: none;
+  stroke: #f0d7a4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+@keyframes ds-hammer-strike {
+  0% { opacity: 0; transform: translate(10px, -10px) rotate(-52deg); }
+  38% { opacity: 1; transform: translate(0, 0) rotate(12deg); }
+  58% { transform: translate(-2px, 2px) rotate(-3deg); }
+  100% { opacity: 0; transform: translate(-4px, 7px) rotate(0); }
+}
+
+@keyframes ds-stone-crack {
+  0% { opacity: 0; transform: scale(.35); }
+  25% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+:where(.arcade-site, .console-layout) {
+  cursor: url("/Dollar-Store/cursors/mjolnir.svg") 11 4, auto;
+}
+
+:where(.arcade-site, .console-layout) :where(a, button, [role="button"], [role="tab"], summary, .product-card, .world-card) {
+  cursor: url("/Dollar-Store/cursors/mjolnir.svg") 11 4, pointer;
+}
+
+:where(.arcade-site, .console-layout) :where(input, textarea, [contenteditable="true"]) {
+  cursor: text;
 }
 
 :where(a, button, input, select, textarea):focus-visible {
@@ -369,11 +606,20 @@ body:not(:has(.market-hero))::after {
 @media (max-width: 600px) {
   body:not(:has(.market-hero))::before {
     background-position: center;
-    opacity: 0.22;
+    opacity: 0.5;
   }
 
   body:not(:has(.market-hero))::after {
-    background-color: rgb(12 10 8 / 84%);
+    background-color: rgb(12 10 8 / 70%);
+  }
+
+  body:has(.market-hero)::before {
+    background-position: 54% center;
+  }
+
+  body:has(.market-hero)::after {
+    background-color: rgb(4 7 11 / 60%);
+    background-image: linear-gradient(0deg, rgb(4 7 11 / 78%), rgb(4 7 11 / 18%) 62%);
   }
 
   .market-hero {
@@ -395,6 +641,27 @@ body:not(:has(.market-hero))::after {
   .market-footer-grid {
     gap: 24px;
   }
+
+  .dsx2-tutorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dsx2-tutorial-card {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dsx2-tutorial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  :where(.arcade-site, .console-layout),
+  :where(.arcade-site, .console-layout) :where(a, button, [role="button"], [role="tab"], summary, .product-card, .world-card) {
+    cursor: auto;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -410,5 +677,9 @@ body:not(:has(.market-hero))::after {
   .arcade-button:hover,
   .dsx-social a:hover {
     transform: none;
+  }
+
+  .ds-pharaonic-impact {
+    display: none;
   }
 }

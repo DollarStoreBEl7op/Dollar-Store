@@ -1,5 +1,5 @@
 /* DOLLAR STORE — extras2 overlay (no dependencies, no build step).
-   Real-data metrics board + marquee, Atari intro, in-page explainer, ripple + synth sound, Arabic touches.
+   Real-data metrics board + marquee, bottom tutorial, ripple + synth sound, Arabic touches.
    Optional config (config.js):  window.DS_CONFIG.salatSoundSrc = 'assets/salat-on-mohammed.mp3'  (a file you have rights to) */
 (function(){
 'use strict';
@@ -11,8 +11,6 @@ function bi(en,ar){return '<span class="dsx2-en">'+en+'</span><span class="dsx2-
 function el(h){var d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild}
 function lsGet(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function lsSet(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function ssGet(k){try{return sessionStorage.getItem(k)}catch(e){return null}}
-function ssSet(k,v){try{sessionStorage.setItem(k,v)}catch(e){}}
 var isHome=function(){return /^\/Dollar-Store\/?$/.test(location.pathname)||location.pathname==='/'};
 
 /* ================= SOUND (synthesised — no audio files, no copyright) ================= */
@@ -73,7 +71,7 @@ var seenToast=new WeakSet();
 function watchToasts(n){
   if(n.nodeType!==1)return;
   var t=(n.matches&&n.matches('[role=alert],[role=status],[data-sonner-toast],.toast'))?n:(n.querySelector&&n.querySelector('[role=alert],[data-sonner-toast],.toast'));
-  if(t&&!seenToast.has(t)&&!t.closest('.dsx2-loader,.dsx2-intro')){seenToast.add(t);sfx.notify()}
+  if(t&&!seenToast.has(t)&&!t.closest('.dsx2-loader')){seenToast.add(t);sfx.notify()}
 }
 
 /* ================= LIVE METRICS (100% from Supabase; never invented) ================= */
@@ -131,36 +129,6 @@ function metricsBoard(){
   box.__t=setInterval(function(){if(!document.hidden&&document.body.contains(box))refreshMetrics(box);else if(!document.body.contains(box))clearInterval(box.__t)},60000);
 }
 
-/* ================= ATARI-STYLE INTRO (CSS/SVG, once per session) ================= */
-function intro(){
-  if(ssGet('dsx2_intro')||RM)return;
-  ssSet('dsx2_intro','1');
-  var loggedIn=false;try{for(var i=0;i<localStorage.length;i++){if(/^sb-.*-auth-token$/.test(localStorage.key(i))){loggedIn=true;break}}}catch(e){}
-  var stripes=['#f5c542','#c99a1c','#8a6a10','#4a3a0a'].map(function(c,i){return '<rect x="40" y="'+(130+i*11)+'" width="720" height="8" fill="'+c+'"/>'}).join('');
-  var o=el('<div class="dsx2-intro" role="dialog" aria-label="Intro">'+
-    '<button class="dsx2-skip">'+bi('SKIP ▶','تخطي ▶')+'</button>'+
-    '<svg class="zoom" viewBox="0 0 800 260" aria-hidden="true" shape-rendering="crispEdges">'+
-      '<g class="dsx2-stripes">'+stripes+'</g>'+
-      '<text x="400" y="118" text-anchor="middle" font-family="\'Press Start 2P\',monospace" font-size="58" fill="#f5c542" stroke="#a77b0a" stroke-width="3">DOLLAR</text>'+
-      '<text x="400" y="232" text-anchor="middle" font-family="\'Press Start 2P\',monospace" font-size="44" fill="#fff">STORE</text>'+
-    '</svg>'+
-    '<div class="dsx2-cta"><div class="dsx2-press">'+bi('PRESS START','اضغط للبدء')+'</div><div class="dsx2-row">'+
-      (loggedIn?'':'<button class="dsx2-btn" data-go="login">'+bi('LOGIN','تسجيل الدخول')+'</button>')+
-      '<button class="dsx2-btn'+(loggedIn?'':' alt')+'" data-go="enter">'+bi('ENTER STORE','ادخل المتجر')+'</button></div></div></div>');
-  document.body.appendChild(o);
-  var done=false;
-  function close(go){
-    if(done)return;done=true;document.removeEventListener('keydown',key);o.classList.add('out');setTimeout(function(){o.remove()},650);
-    if(go==='login')location.assign('/Dollar-Store/login');
-  }
-  function key(e){if(e.key==='Escape')close()}
-  document.addEventListener('keydown',key);
-  o.querySelector('.dsx2-skip').onclick=function(){close()};
-  Array.prototype.forEach.call(o.querySelectorAll('[data-go]'),function(b){b.onclick=function(){sfx.success();close(b.dataset.go)}});
-  // retro jingle on first gesture is not possible before interaction; play a startup chirp when the CTA appears if audio is already unlocked
-  setTimeout(function(){if(!done&&AC)sfx.success()},2600);
-}
-
 /* ================= IN-PAGE EXPLAINER (replaces the video / copyrighted song) ================= */
 function px(cells,col){ // tiny pixel icon from a 8x8 string map
   var r='';cells.forEach(function(row,y){for(var x=0;x<row.length;x++)if(row[x]==='1')r+='<rect x="'+x+'" y="'+y+'" width="1" height="1"/>'});
@@ -172,17 +140,38 @@ var ICONS={
   chat:px(['11111111','10000001','10100101','10000001','11111111','00011000','00110000','01100000'],'#2f8cff'),
   done:px(['00000001','00000011','00000110','10001100','11011000','01110000','00100000','00000000'],'#f5c542')
 };
-function explainerFab(){
+function tutorialSection(){
   var old=$('.dsx-pip');if(old)old.remove();
-  if($('.dsx2-ex-fab')||!isHome())return;
-  var b=el('<button class="dsx2-ex-fab">'+bi('First Time Here? Welcome','أول مرة تنورنا')+'</button>');
-  b.onclick=openExplainer;document.body.appendChild(b);
+  var section=$('.dsx2-tutorial');
+  if(!isHome()){
+    if(section)section.remove();
+    return;
+  }
+  if(section)return;
+  var steps=[
+    [ICONS.shop,'Choose your product','اختر المنتج','Browse the available categories and choose the item you need.','تصفح الأقسام واختر المنتج الذي تحتاجه.'],
+    [ICONS.chat,'Open a support ticket','افتح تيكت دعم','Share the requested order details with the team in your ticket.','أرسل تفاصيل الطلب المطلوبة للفريق داخل التيكت.'],
+    [ICONS.pay,'Manual payment only','الدفع اليدوي فقط','Payments are not enabled in this build and the website collects no funds. If manual orders are enabled, follow the admin’s ticket instructions; no automatic gateway is used.','الدفع غير مفعّل في هذه النسخة والموقع لا يجمع أي أموال. عند تفعيل الطلبات اليدوية، اتبع تعليمات الأدمن داخل التيكت دون بوابة دفع آلية.'],
+    [ICONS.done,'Confirm in your ticket','أكد داخل التيكت','Keep communication in the ticket until the order is confirmed complete.','استمر في التواصل داخل التيكت حتى تأكيد اكتمال الطلب.']
+  ];
+  var cards=steps.map(function(s){return '<article class="dsx2-tutorial-card"><div class="dsx2-tutorial-icon">'+s[0]+'</div><h3>'+bi(s[1],s[2])+'</h3><p>'+bi(s[3],s[4])+'</p></article>'}).join('');
+  var markup='<section class="dsx2-tutorial" aria-labelledby="dsx2-tutorial-title"><div class="dsx2-tutorial-inner">'+
+    '<p class="dsx2-tutorial-kicker">'+bi('HOW TO ORDER · MANUAL TICKET FLOW','طريقة الطلب · الدفع اليدوي عبر التيكت')+'</p>'+
+    '<h2 id="dsx2-tutorial-title">'+bi('A clear path from product to ticket','خطوات واضحة من المنتج إلى التيكت')+'</h2>'+
+    '<div class="dsx2-tutorial-grid">'+cards+'</div>'+
+    '<p class="dsx2-tutorial-status">'+bi('Checkout and payments are currently disabled; this site does not collect funds.','الشراء والدفع غير مفعّلين حاليًا؛ الموقع لا يجمع أي أموال.')+'</p>'+
+    '<button type="button" class="dsx2-guide-open">'+bi('Open the detailed guide','افتح الشرح التفصيلي')+'</button></div></section>';
+  section=el(markup);
+  var footer=$('.market-footer')||$('footer');
+  if(footer&&footer.parentNode)footer.parentNode.insertBefore(section,footer);
+  else (document.querySelector('#root')||document.body).appendChild(section);
+  section.querySelector('.dsx2-guide-open').onclick=openExplainer;
 }
 function openExplainer(){
   if($('.dsx2-modal'))return;sfx.coin();
   var steps=[
     [ICONS.shop,'Browse','تصفّح','Game keys, gift cards, subscriptions and custom services from verified sellers.','مفاتيح ألعاب وبطاقات واشتراكات وخدمات مخصصة من بائعين موثّقين.'],
-    [ICONS.pay,'Pay the admin','ادفع للأدمن','Pay manually (Vodafone Cash / InstaPay / Binance). The admin confirms your payment.','ادفع يدويًا (فودافون كاش / إنستاباي / باينانس) والأدمن يؤكد دفعتك.'],
+    [ICONS.pay,'Manual payment only','الدفع اليدوي فقط','Payments are not enabled in this build; the website does not collect funds. If manual orders are enabled, follow the admin’s ticket instructions.','الدفع غير مفعّل في هذه النسخة؛ الموقع لا يجمع أي أموال. عند تفعيل الطلبات اليدوية، اتبع تعليمات الأدمن داخل التيكت.'],
     [ICONS.chat,'Chat in your ticket','تكلّم في التذكرة','You, the seller and the admin talk in one group ticket until the job is done.','أنت والبائع والأدمن في تذكرة جماعية واحدة حتى ينتهي الطلب.'],
     [ICONS.done,'Confirm & done','أكّد وخلاص','Confirm delivery. The seller is paid by the admin once a week — no freeze.','أكّد الاستلام ويحصل البائع على مستحقاته من الأدمن مرة كل أسبوع — بدون تجميد.']
   ];
@@ -191,6 +180,7 @@ function openExplainer(){
     '<button class="dsx2-close">✕</button><h2>'+bi('First Time Here? Welcome','أول مرة تنورنا')+'</h2>'+
     '<div class="dsx2-tools"><button data-l="ar" aria-pressed="'+isAr()+'">العربية</button><button data-l="en" aria-pressed="'+!isAr()+'">English</button><button data-music aria-pressed="false">♪ '+'Music · موسيقى'+'</button></div>'+
     '<div class="dsx2-stage">'+scenes+'</div>'+
+    '<p class="dsx2-note">'+bi('Checkout is currently unavailable. No automatic payment gateway is used.','الشراء غير متاح حاليًا، ولا تُستخدم بوابة دفع آلية.')+'</p>'+
     '<p class="dsx2-note">'+bi('Retro music is synthesised in your browser — no copyrighted audio.','الموسيقى مولّدة داخل المتصفح — بدون أي صوت محمي بحقوق.')+'</p></div></div>');
   document.body.appendChild(m);
   var card=m.firstChild;
@@ -206,13 +196,12 @@ function openExplainer(){
 
 /* ================= wiring ================= */
 function tick(){
-  soundToggle();metricsBoard();explainerFab();
-  if(!isHome()){var f=$('.dsx2-ex-fab');if(f)f.remove()}
+  soundToggle();metricsBoard();tutorialSection();
 }
 new MutationObserver(function(muts){
   for(var i=0;i<muts.length;i++)for(var j=0;j<muts[i].addedNodes.length;j++)watchToasts(muts[i].addedNodes[j]);
   clearTimeout(tick.t);tick.t=setTimeout(tick,150);
 }).observe(document.documentElement,{childList:true,subtree:true});
-function boot(){tick();intro()}
+function boot(){tick()}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();
