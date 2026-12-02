@@ -1,0 +1,685 @@
+:root {
+  --color-ink: #100e0b;
+  --color-surface: #17130e;
+  --color-card: #201a13;
+  --color-elevated: #2a2118;
+  --color-brand: #d7ad68;
+  --color-brand-deep: #b9853f;
+  --color-brand-soft: #f0d7a4;
+  --color-fg: #f5efe3;
+  --color-muted: #b8ad9b;
+  --color-line: #5c4931;
+  --color-line-soft: #3a3023;
+  --shadow-card: 0 16px 36px rgb(0 0 0 / 24%);
+  --dsx-gold: #d7ad68;
+  --dsx2-gold: #d7ad68;
+  --ds-home-background: url("/Dollar-Store/assets/giza-night.png");
+  --ds-interior-background: url("/Dollar-Store/assets/temple-interior.png");
+}
+
+html,
+body {
+  background-color: #100e0b;
+}
+
+body {
+  color: var(--color-fg);
+}
+
+body:not(:has(.market-hero))::before,
+body:has(.market-hero)::before {
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+body:not(:has(.market-hero))::before {
+  background-image: var(--ds-interior-background);
+  background-position: center 44%;
+  opacity: 0.56;
+}
+
+body:not(:has(.market-hero))::after {
+  background-color: rgb(12 10 8 / 64%);
+}
+
+body:has(.market-hero)::before {
+  background-image: var(--ds-home-background);
+  background-position: center 54%;
+  opacity: 0.94;
+}
+
+body:has(.market-hero)::after {
+  background-color: rgb(4 7 11 / 54%);
+  background-image: linear-gradient(90deg, rgb(4 7 11 / 38%), rgb(4 7 11 / 12%) 50%, rgb(4 7 11 / 38%)),
+    linear-gradient(0deg, rgb(4 7 11 / 76%), transparent 48%);
+}
+
+#root,
+.arcade-site,
+.console-layout {
+  background-color: transparent;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100svh;
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+.arcade-site {
+  background-image: none;
+}
+
+.arcade-site::before {
+  content: none;
+}
+
+.arcade-site header {
+  border-bottom: 1px solid rgb(215 173 104 / 22%);
+  background: rgb(16 14 11 / 94%);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 18%);
+}
+
+.arcade-site header nav a,
+.arcade-site header button {
+  font-family: var(--font-sans), sans-serif;
+}
+
+.arcade-site header nav a {
+  color: #d6cbb8;
+  font-size: 13px;
+  transition: color 160ms ease;
+}
+
+.arcade-site header nav a:hover,
+.arcade-site header nav a[aria-current="page"] {
+  color: var(--color-brand-soft);
+}
+
+.market-announcement {
+  border-color: rgb(215 173 104 / 16%);
+  background: rgb(21 18 14 / 94%);
+}
+
+.market-hero {
+  position: relative;
+  padding-block: clamp(52px, 8vw, 92px);
+}
+
+.market-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.arcade-site h1.market-hero-title {
+  color: #f5efe3;
+  font-family: "Tajawal", "Manrope", sans-serif;
+  font-size: clamp(2.35rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.25;
+  text-align: start;
+  text-wrap: balance;
+}
+
+.market-hero-title span {
+  color: var(--color-brand-soft);
+}
+
+.market-hero-copy > .section-kicker,
+.section-kicker {
+  color: var(--color-brand-soft);
+}
+
+.market-hero-copy > .section-kicker {
+  border-color: rgb(215 173 104 / 30%);
+  background: rgb(215 173 104 / 8%);
+}
+
+.status-pixel {
+  background: var(--color-brand);
+  box-shadow: 0 0 12px rgb(215 173 104 / 42%);
+}
+
+.market-hero-description,
+.market-hero-note {
+  color: #d0c5b3;
+}
+
+.arcade-button {
+  border-color: var(--color-brand);
+  border-radius: 12px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 242 211 / 22%),
+    inset 0 -3px 0 rgb(68 47 23 / 46%),
+    0 3px 0 rgb(93 67 34 / 72%);
+  font-family: var(--font-sans), sans-serif;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.arcade-button:hover {
+  border-color: var(--color-brand-soft);
+  transform: translateY(-2px);
+}
+
+.arcade-site button,
+.console-layout button,
+.dsx-btn,
+.dsx2-guide-open {
+  border-color: rgb(215 173 104 / 48%);
+  border-radius: 10px;
+  box-shadow:
+    inset 0 1px 0 rgb(255 242 211 / 15%),
+    inset 0 -2px 0 rgb(42 29 15 / 52%),
+    0 3px 0 rgb(93 67 34 / 66%);
+}
+
+.arcade-site button:active,
+.console-layout button:active,
+.arcade-button:active,
+.dsx-btn:active,
+.dsx2-guide-open:active {
+  box-shadow: inset 0 2px 5px rgb(0 0 0 / 38%);
+  transform: translateY(2px);
+}
+
+.product-card,
+.world-card,
+.card-surface,
+.glass-panel {
+  border: 1px solid rgb(215 173 104 / 20%);
+  border-radius: 18px;
+  background-color: rgb(29 24 18 / 94%);
+  box-shadow: var(--shadow-card);
+}
+
+.product-card {
+  overflow: hidden;
+}
+
+.product-card h3,
+.world-card h3 {
+  color: var(--color-fg);
+  font-family: var(--font-sans), sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.product-card .product-slot {
+  color: var(--color-brand-soft);
+}
+
+.product-artwork {
+  border-color: rgb(215 173 104 / 18%);
+}
+
+.product-artwork > div:first-child {
+  background-image:
+    radial-gradient(120% 100% at 18% 0%, rgb(91 66 35 / 44%) 0%, #17130e 62%, #0e0c09 100%) !important;
+}
+
+.product-artwork > div:nth-child(2) {
+  background-color: rgb(215 173 104 / 46%) !important;
+}
+
+.product-artwork > div:nth-child(3) {
+  background-color: rgb(67 119 77 / 30%) !important;
+}
+
+.product-artwork .grid-lines {
+  background-image:
+    linear-gradient(rgb(215 173 104 / 7%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(215 173 104 / 7%) 1px, transparent 1px);
+}
+
+.world-card {
+  border-color: rgb(215 173 104 / 20%);
+  background: linear-gradient(145deg, rgb(40 31 21 / 96%), rgb(23 19 14 / 96%)) !important;
+}
+
+.world-card:hover,
+.product-card:hover {
+  border-color: rgb(215 173 104 / 58%);
+}
+
+.world-card {
+  background-image:
+    linear-gradient(145deg, rgb(215 173 104 / 7%), transparent 44%),
+    linear-gradient(325deg, rgb(16 12 8 / 22%), rgb(42 32 20 / 94%)) !important;
+}
+
+.arcade-site main [class~="border-line"][class~="bg-card"] {
+  border-color: rgb(215 173 104 / 22%);
+  background-color: rgb(29 24 18 / 94%);
+  box-shadow: var(--shadow-card);
+}
+
+.auth-terminal {
+  overflow: hidden;
+  border: 1px solid rgb(215 173 104 / 30%);
+  border-radius: 22px;
+  background: rgb(24 20 15 / 97%);
+  box-shadow: 0 24px 64px rgb(0 0 0 / 38%);
+}
+
+.auth-terminal .terminal-top {
+  border-color: rgb(215 173 104 / 22%);
+  background: #211a12;
+  color: var(--color-brand-soft);
+}
+
+.auth-terminal > .grid > :first-child {
+  border-color: rgb(215 173 104 / 22%);
+  background-color: #19150f;
+  background-image: linear-gradient(145deg, rgb(215 173 104 / 7%), transparent 58%);
+}
+
+.auth-terminal > .grid > div:last-child {
+  background-color: #17130e;
+}
+
+.arcade-site table {
+  border-color: rgb(215 173 104 / 18%);
+}
+
+.arcade-site th {
+  color: var(--color-brand-soft);
+  background-color: rgb(215 173 104 / 7%);
+}
+
+.arcade-site td,
+.arcade-site th {
+  border-color: rgb(215 173 104 / 14%);
+}
+
+.market-footer {
+  border-color: rgb(215 173 104 / 22%);
+  background: rgb(16 14 11 / 96%);
+}
+
+.market-footer a:hover,
+.market-footer li a:hover {
+  color: var(--color-brand-soft);
+}
+
+.arcade-site input,
+.arcade-site textarea,
+.arcade-site select,
+[role="dialog"] input,
+[role="dialog"] textarea,
+[role="dialog"] select {
+  border-color: rgb(215 173 104 / 24%);
+  border-radius: 10px;
+  background: #14110d;
+  box-shadow: none;
+}
+
+.arcade-site input:focus,
+.arcade-site textarea:focus,
+.arcade-site select:focus {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px rgb(215 173 104 / 15%);
+}
+
+.dsx-ticker {
+  border-color: rgb(215 173 104 / 18%);
+  background: rgb(18 15 11 / 96%);
+}
+
+.dsx-ticker span {
+  color: var(--color-brand-soft);
+}
+
+.dsx-ticker span::before {
+  color: var(--color-brand);
+}
+
+.dsx-social a {
+  border-color: rgb(215 173 104 / 24%);
+}
+
+.dsx-social a:hover {
+  border-color: var(--color-brand);
+}
+
+.dsx-chip,
+.dsx-cashback {
+  border-color: rgb(215 173 104 / 30%);
+}
+
+.dsx-cashback {
+  background: rgb(17 20 15 / 82%);
+}
+
+.dsx-cashback b {
+  color: var(--color-brand-soft);
+}
+
+.dsx-stage {
+  filter: drop-shadow(0 0 22px rgb(215 173 104 / 28%)) drop-shadow(0 14px 16px rgb(0 0 0 / 45%));
+}
+
+.dsx-face {
+  color: #e7bd72;
+  -webkit-text-fill-color: #e7bd72;
+  text-shadow: 0 0 12px rgb(215 173 104 / 42%);
+}
+
+.dsx-face.dsx-cap {
+  color: #f0d7a4;
+  -webkit-text-fill-color: #f0d7a4;
+}
+
+.dsx-orbit text {
+  fill: #f0d7a4;
+  filter: drop-shadow(0 0 4px rgb(215 173 104 / 44%));
+}
+
+.dsx-cashback {
+  border-color: rgb(215 173 104 / 34%);
+  background: rgb(42 32 19 / 90%);
+  color: #e6d6ba;
+}
+
+.dsx-cashback b {
+  color: var(--color-brand-soft);
+}
+
+.dsx-creator-fab {
+  border: 1px solid rgb(255 255 255 / 12%);
+  border-radius: 999px;
+  background: #c99a56;
+  box-shadow: 0 8px 22px rgb(0 0 0 / 28%);
+  color: #17120b;
+  font-family: var(--font-sans), sans-serif;
+  font-size: 13px;
+}
+
+.dsx2-sound {
+  border-color: rgb(215 173 104 / 55%);
+  border-radius: 50%;
+  background: #17130e;
+  color: var(--color-brand-soft);
+}
+
+.dsx2-card,
+.dsx-modal .dsx-box {
+  border-color: rgb(215 173 104 / 38%);
+  background: #1b1711;
+}
+
+.dsx2-card h2 {
+  color: var(--color-brand-soft);
+  font-family: "Tajawal", "Manrope", sans-serif;
+}
+
+.dsx2-tutorial {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: clamp(44px, 8vw, 92px) auto 0;
+  padding: clamp(28px, 5vw, 58px) 16px;
+  border-block: 1px solid rgb(215 173 104 / 44%);
+  background:
+    linear-gradient(rgb(12 10 8 / 86%), rgb(12 10 8 / 91%)),
+    var(--ds-interior-background) center / cover;
+  color: var(--color-fg);
+}
+
+.dsx2-tutorial-inner {
+  width: min(1120px, 100%);
+  margin-inline: auto;
+  text-align: center;
+}
+
+.dsx2-tutorial-kicker {
+  color: var(--color-brand-soft);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+.dsx2-tutorial h2 {
+  margin: 10px 0 26px;
+  color: #fff7e8;
+  font-family: "Tajawal", "Manrope", sans-serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.5rem);
+  line-height: 1.3;
+  text-shadow: 0 2px 12px rgb(0 0 0 / 80%);
+}
+
+.dsx2-tutorial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  text-align: start;
+}
+
+.dsx2-tutorial-card {
+  min-width: 0;
+  padding: 18px;
+  border: 1px solid rgb(215 173 104 / 42%);
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgb(48 37 24 / 96%), rgb(21 17 12 / 96%));
+  box-shadow:
+    inset 0 1px 0 rgb(255 242 211 / 12%),
+    0 4px 0 rgb(67 48 26 / 72%);
+}
+
+.dsx2-tutorial-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 12px;
+  border: 1px solid rgb(215 173 104 / 50%);
+  border-radius: 10px;
+  background: rgb(215 173 104 / 10%);
+}
+
+.dsx2-tutorial-icon svg {
+  width: 28px;
+  height: 28px;
+}
+
+.dsx2-tutorial-card h3 {
+  margin: 0 0 8px;
+  color: var(--color-brand-soft);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.dsx2-tutorial-card p {
+  margin: 0;
+  color: #e2d8c8;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.dsx2-tutorial-status {
+  margin: 20px auto 0;
+  color: #f0d7a4;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.65;
+}
+
+.dsx2-guide-open {
+  margin-top: 24px;
+  padding: 10px 18px;
+  border: 1px solid var(--color-brand);
+  background: linear-gradient(145deg, #5c4426, #261c11);
+  color: #fff3d4;
+  font-weight: 800;
+}
+
+.ds-pharaonic-impact {
+  position: fixed;
+  z-index: 2147482000;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  pointer-events: none;
+}
+
+.ds-pharaonic-impact-hammer {
+  position: absolute;
+  top: -22px;
+  right: -14px;
+  width: 38px;
+  height: 38px;
+  transform-origin: 78% 78%;
+  animation: ds-hammer-strike 360ms cubic-bezier(.2, .8, .25, 1) both;
+}
+
+.ds-pharaonic-impact-cracks {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(.35);
+  animation: ds-stone-crack 420ms ease-out 110ms both;
+}
+
+.ds-pharaonic-impact-cracks path {
+  fill: none;
+  stroke: #f0d7a4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.5;
+}
+
+@keyframes ds-hammer-strike {
+  0% { opacity: 0; transform: translate(10px, -10px) rotate(-52deg); }
+  38% { opacity: 1; transform: translate(0, 0) rotate(12deg); }
+  58% { transform: translate(-2px, 2px) rotate(-3deg); }
+  100% { opacity: 0; transform: translate(-4px, 7px) rotate(0); }
+}
+
+@keyframes ds-stone-crack {
+  0% { opacity: 0; transform: scale(.35); }
+  25% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.3); }
+}
+
+:where(.arcade-site, .console-layout) {
+  cursor: url("/Dollar-Store/cursors/mjolnir.svg") 11 4, auto;
+}
+
+:where(.arcade-site, .console-layout) :where(a, button, [role="button"], [role="tab"], summary, .product-card, .world-card) {
+  cursor: url("/Dollar-Store/cursors/mjolnir.svg") 11 4, pointer;
+}
+
+:where(.arcade-site, .console-layout) :where(input, textarea, [contenteditable="true"]) {
+  cursor: text;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--color-brand-soft);
+  outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+  .arcade-site header nav a {
+    font-size: 12px;
+  }
+
+  .market-hero {
+    padding-block: 48px;
+  }
+}
+
+@media (max-width: 600px) {
+  body:not(:has(.market-hero))::before {
+    background-position: center;
+    opacity: 0.5;
+  }
+
+  body:not(:has(.market-hero))::after {
+    background-color: rgb(12 10 8 / 70%);
+  }
+
+  body:has(.market-hero)::before {
+    background-position: 54% center;
+  }
+
+  body:has(.market-hero)::after {
+    background-color: rgb(4 7 11 / 60%);
+    background-image: linear-gradient(0deg, rgb(4 7 11 / 78%), rgb(4 7 11 / 18%) 62%);
+  }
+
+  .market-hero {
+    padding-block: 36px;
+  }
+
+  .arcade-site h1.market-hero-title {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.45;
+  }
+
+  .product-card,
+  .world-card,
+  .card-surface,
+  .glass-panel {
+    border-radius: 14px;
+  }
+
+  .market-footer-grid {
+    gap: 24px;
+  }
+
+  .dsx2-tutorial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dsx2-tutorial-card {
+    padding: 14px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dsx2-tutorial-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  :where(.arcade-site, .console-layout),
+  :where(.arcade-site, .console-layout) :where(a, button, [role="button"], [role="tab"], summary, .product-card, .world-card) {
+    cursor: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .arcade-button:hover,
+  .dsx-social a:hover {
+    transform: none;
+  }
+
+  .ds-pharaonic-impact {
+    display: none;
+  }
+}
