@@ -1,0 +1,15 @@
+# DOLLAR STORE — Cloudflare Workers Static Assets deployment config.
+# This is a pre-built static site (no build step, no Worker code).
+# Deploy from THIS folder (the one containing index.html):
+#
+#   npx wrangler deploy
+#
+# SPA routing: "single-page-application" makes Cloudflare serve index.html
+# (HTTP 200, URL unchanged) for app routes like /store, /product/...,
+# /login, /admin — React Router then renders the correct page.
+name = "dollar-store"
+compatibility_date = "2025-09-02"
+
+[assets]
+directory = "."
+not_found_handling = "single-page-application"

@@ -1,0 +1,9 @@
+# Legacy URLs from the old GitHub Pages location (/Dollar-Store/) -> domain root.
+# Static rules must come before dynamic (splat) rules.
+# NOTE: there is deliberately NO "/* /index.html 200" catch-all here.
+# Cloudflare serves the SPA shell natively: Workers via wrangler.toml
+# (not_found_handling = "single-page-application") and Pages automatically
+# when no top-level 404.html exists. A catch-all rewrite to /index.html
+# would answer with a redirect to "/" and break deep links.
+/Dollar-Store / 301
+/Dollar-Store/* /:splat 301

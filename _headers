@@ -1,0 +1,138 @@
+# Cache + basic security headers (supported by both Cloudflare Workers
+# Static Assets and Cloudflare Pages).
+#
+# IMPORTANT: every path below must get its Cache-Control from exactly ONE
+# rule. Cloudflare merges all matching rules, so overlapping Cache-Control
+# rules would be concatenated into a duplicate-directive mess. That is why
+# the catch-all rule carries no Cache-Control, and the HTML shell routes
+# are listed explicitly (update the list if new top-level routes are added).
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# Content-hashed build output: file names change when content changes,
+# so these can be cached forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Stable-named files: cache for a month (rename the file if its content
+# must change immediately).
+/fonts/*
+  Cache-Control: public, max-age=2592000
+
+/branding/*
+  Cache-Control: public, max-age=2592000
+
+/brands/*
+  Cache-Control: public, max-age=2592000
+
+/cursors/*
+  Cache-Control: public, max-age=2592000
+
+/favicon.png
+  Cache-Control: public, max-age=604800
+
+/favicon.svg
+  Cache-Control: public, max-age=604800
+
+/icons.svg
+  Cache-Control: public, max-age=604800
+
+# HTML shell (these URLs serve index.html) and un-hashed files:
+# always revalidate so a new deploy takes effect immediately.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/config.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ds-check.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ds-extras.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ds-extras.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ds-extras2.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ds-extras2.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ds-pharaonic.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ds-pharaonic.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ds-home-visuals.css
+  Cache-Control: public, max-age=0, must-revalidate
+
+/ds-home-visuals.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/
+  Cache-Control: public, max-age=0, must-revalidate
+
+/store
+  Cache-Control: public, max-age=0, must-revalidate
+
+/login
+  Cache-Control: public, max-age=0, must-revalidate
+
+/register
+  Cache-Control: public, max-age=0, must-revalidate
+
+/forgot-password
+  Cache-Control: public, max-age=0, must-revalidate
+
+/reset-password
+  Cache-Control: public, max-age=0, must-revalidate
+
+/cart
+  Cache-Control: public, max-age=0, must-revalidate
+
+/checkout
+  Cache-Control: public, max-age=0, must-revalidate
+
+/categories
+  Cache-Control: public, max-age=0, must-revalidate
+
+/dashboards
+  Cache-Control: public, max-age=0, must-revalidate
+
+/sell
+  Cache-Control: public, max-age=0, must-revalidate
+
+/support
+  Cache-Control: public, max-age=0, must-revalidate
+
+/terms
+  Cache-Control: public, max-age=0, must-revalidate
+
+/vip-partners
+  Cache-Control: public, max-age=0, must-revalidate
+
+/admin
+  Cache-Control: public, max-age=0, must-revalidate
+
+/admin/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/account
+  Cache-Control: public, max-age=0, must-revalidate
+
+/account/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/seller/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/product/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/orders/*
+  Cache-Control: public, max-age=0, must-revalidate
