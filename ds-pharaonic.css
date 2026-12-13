@@ -535,7 +535,7 @@ body {
   pointer-events: none;
 }
 
-.ds-pharaonic-impact-hammer {
+.ds-pharaonic-impact-ankh {
   position: absolute;
   top: -22px;
   right: -14px;
@@ -577,11 +577,11 @@ body {
 }
 
 :where(.arcade-site, .console-layout) {
-  cursor: url("/cursors/mjolnir.svg") 11 4, auto;
+  cursor: url("/cursors/ankh.svg") 16 2, auto;
 }
 
 :where(.arcade-site, .console-layout) :where(a, button, [role="button"], [role="tab"], summary, .product-card, .world-card) {
-  cursor: url("/cursors/mjolnir.svg") 11 4, pointer;
+  cursor: url("/cursors/ankh.svg") 16 2, pointer;
 }
 
 :where(.arcade-site, .console-layout) :where(input, textarea, [contenteditable="true"]) {
@@ -683,3 +683,216 @@ body {
     display: none;
   }
 }
+
+.ds-impact-big { width: 110px; height: 110px; margin: -55px 0 0 -55px; }
+.ds-rock-shard { position: absolute; left: 50%; top: 50%; width: 9px; height: 7px; background: linear-gradient(135deg, #9a8a76, #5d5245); clip-path: polygon(50% 0, 100% 38%, 78% 100%, 18% 88%, 0 34%); opacity: 0; pointer-events: none; animation: ds-rock-fly 620ms cubic-bezier(.16,.84,.44,1) both; }
+.ds-impact-big .ds-rock-shard { width: 14px; height: 11px; animation-duration: 850ms; }
+@keyframes ds-rock-fly { 0% { opacity: 0; transform: translate(-50%,-50%) rotate(0) scale(.5); } 18% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy) + 26px)) rotate(var(--rot)) scale(1); } }
+
+/* Rock stone fonts — keep layout/content, change typeface only */
+@font-face { font-family: 'Cinzel Decorative'; src: url('/fonts/cinzel-decorative-900.ttf') format('truetype'); font-weight: 700 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Rakkas'; src: url('/fonts/rakkas-400.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+:root { --ds-rock-font: 'Cinzel Decorative', 'Rakkas', serif; }
+h1, h2, h3, .font-display, .market-hero-title, .site-wordmark, header nav a, button, [role="button"], .arcade-button {
+  font-family: var(--ds-rock-font) !important;
+  letter-spacing: .02em;
+}
+h1, .market-hero-title {
+  background: linear-gradient(180deg, #ffe9a8 0%, #f5c542 38%, #b97f14 62%, #f0d27a 100%);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,.85)) drop-shadow(0 6px 14px rgba(0,0,0,.55));
+}
+h2, h3 { text-shadow: 0 2px 0 rgba(0,0,0,.8), 0 4px 10px rgba(0,0,0,.45); }
+button, [role="button"] { text-shadow: 0 1px 0 rgba(0,0,0,.55); }
+
+/* All text in rock stone font */
+body, body *, input, textarea, select, button {
+  font-family: var(--ds-rock-font) !important;
+}
+body p, body li, body td, body th, body span, body a, body label, body div {
+  text-shadow: 0 1px 0 rgba(0,0,0,.65);
+}
+
+/* Rock font clarity boost */
+body { font-size: 17px; line-height: 1.75; }
+body p, body li, body td, body th, body span, body a, body label, body div {
+  text-shadow: 0 1px 2px rgba(0,0,0,.9);
+  font-weight: 700;
+}
+h1 { font-size: clamp(2.4rem, 6vw, 4.2rem) !important; line-height: 1.25 !important; }
+h2 { font-size: clamp(1.6rem, 3.4vw, 2.3rem) !important; line-height: 1.35 !important; }
+h3 { font-size: 1.25rem !important; line-height: 1.4 !important; }
+button, [role="button"], header nav a { font-size: 1.02rem !important; font-weight: 900 !important; }
+input, textarea, select { font-size: 1rem !important; font-weight: 700 !important; }
+.text-muted, [class*="text-muted"] { color: #e8ddc4 !important; }
+
+/* Readable Arabic font (not ruqaa), rock font stays for Latin */
+@font-face { font-family: 'Cairo'; src: url('/fonts/cairo-900.ttf') format('truetype'); font-weight: 700 900; font-style: normal; font-display: swap; unicode-range: U+0600-06FF, U+0750-077F, U+08A0-08FF, U+FB50-FDFF, U+FE70-FEFF; }
+:root { --ds-rock-font: 'Cinzel Decorative', 'Cairo', sans-serif; }
+body { font-size: 18px; line-height: 1.85; }
+
+/* Carved stone product cards */
+.product-card, article.group {
+  background: linear-gradient(160deg, #2a2620, #171410 55%, #211c15) !important;
+  border: 3px solid #4a3f2c !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 2px 0 rgba(245,197,66,.25), inset 0 -14px 28px rgba(0,0,0,.65), 0 18px 36px -18px rgba(0,0,0,.9) !important;
+  clip-path: polygon(2% 0, 98% 1%, 100% 4%, 99% 96%, 97% 100%, 3% 99%, 0 95%, 1% 4%);
+}
+.product-card img, article.group img {
+  filter: sepia(.45) contrast(1.12) brightness(.92) saturate(.85);
+  mix-blend-mode: luminosity;
+  opacity: .92;
+}
+
+/* Pharaonic carved stone product cards — strong version */
+.product-card {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(245,197,66,.14), transparent 55%),
+    repeating-linear-gradient(115deg, rgba(255,235,190,.035) 0 2px, transparent 2px 9px),
+    repeating-linear-gradient(25deg, rgba(0,0,0,.22) 0 3px, transparent 3px 13px),
+    linear-gradient(160deg, #3a3226, #1c1710 55%, #2a2115) !important;
+  border: 4px solid #6b5322 !important;
+  outline: 2px solid rgba(245,197,66,.35);
+  outline-offset: -10px;
+  border-radius: 22px !important;
+  box-shadow: inset 0 3px 0 rgba(255,220,130,.45), inset 0 -18px 34px rgba(0,0,0,.8), inset 14px 0 28px rgba(0,0,0,.45), inset -14px 0 28px rgba(0,0,0,.45), 0 22px 40px -18px rgba(0,0,0,.95) !important;
+  clip-path: polygon(2% 0, 97% 1%, 100% 5%, 99% 95%, 96% 100%, 4% 99%, 0 94%, 1% 4%);
+}
+.product-card::before {
+  content: "𓂀 𓆣 𓅓 𓇋 𓈖 𓊵 𓋹 𓌻 𓍿 𓎟 𓏏 𓐍";
+  display: block; text-align: center; letter-spacing: .35em;
+  color: rgba(245,197,66,.75); font-size: 15px; line-height: 1;
+  padding: 10px 6px 4px; text-shadow: 0 2px 2px #000, 0 -1px 0 rgba(255,230,160,.5);
+}
+.product-card img {
+  filter: sepia(.55) contrast(1.18) brightness(.9) saturate(.8) !important;
+  mix-blend-mode: luminosity; opacity: .94;
+  box-shadow: inset 0 0 60px rgba(0,0,0,.9);
+}
+.product-card h3, .product-card [class*="font-display"] {
+  color: #f5c542 !important;
+  text-shadow: 0 2px 0 #000, 0 -1px 0 rgba(255,235,180,.65), 0 4px 10px rgba(0,0,0,.8) !important;
+  letter-spacing: .02em;
+}
+.product-card { overflow: visible !important; }
+.product-card button { white-space: normal !important; line-height: 1.3 !important; }
+
+/* Pharaonic gold stone design */
+header { background: linear-gradient(180deg, rgba(28,22,14,.96), rgba(18,14,9,.92)) !important; border-bottom: 3px solid #6b5322 !important; box-shadow: 0 10px 30px rgba(0,0,0,.7), inset 0 -1px 0 rgba(245,197,66,.5) !important; }
+.market-hero, section { position: relative; }
+.market-hero-title, h1 { background: linear-gradient(180deg,#ffe9a8,#f5c542 45%,#9a7418); -webkit-background-clip: text; background-clip: text; color: transparent !important; filter: drop-shadow(0 3px 0 rgba(0,0,0,.85)) drop-shadow(0 8px 18px rgba(0,0,0,.7)); }
+button, [role=button], .arcade-button { border: 2px solid rgba(245,197,66,.55) !important; box-shadow: inset 0 2px 0 rgba(255,230,160,.35), inset 0 -8px 16px rgba(0,0,0,.55), 0 8px 18px -8px rgba(0,0,0,.9) !important; }
+footer { background: linear-gradient(180deg, rgba(18,14,9,.9), rgba(10,8,5,.97)) !important; border-top: 3px solid #6b5322 !important; }
+input, textarea, select { background: rgba(24,19,12,.92) !important; border: 2px solid #5a471e !important; color: #f3e7c8 !important; }
+#ds-avatar-widget { margin: 16px auto; max-width: 520px; padding: 18px; text-align: center; border: 3px solid #6b5322; border-radius: 18px; background: linear-gradient(160deg,#2e2618,#171208); color:#f5c542; }
+#ds-avatar-widget img { width:96px;height:96px;border-radius:50%;object-fit:cover;border:4px solid #f5c542;display:block;margin:0 auto 10px; }
+
+/* Stone cards fix: no clipping */
+.product-card { clip-path: none !important; overflow: hidden !important; padding-top: 6px !important; }
+.product-card h3 { white-space: normal !important; overflow: visible !important; text-overflow: clip !important; line-height: 1.35 !important; min-height: 2.7em; }
+.product-card button { flex: 1 1 auto !important; min-width: 0 !important; font-size: 13px !important; padding: 10px 8px !important; }
+
+/* Strong pharaonic stone everywhere */
+body { background: radial-gradient(ellipse at 50% -10%, rgba(245,197,66,.12), transparent 60%), #0d0a06 !important; }
+main section, main article, .card, [class*="rounded"] { border-color: rgba(150,116,40,.55) !important; }
+.product-card {
+  background:
+    radial-gradient(ellipse at 18% 8%, rgba(255,214,110,.20), transparent 55%),
+    repeating-linear-gradient(112deg, rgba(255,235,190,.05) 0 2px, transparent 2px 8px),
+    repeating-linear-gradient(28deg, rgba(0,0,0,.30) 0 3px, transparent 3px 12px),
+    linear-gradient(165deg, #453a28, #1e170d 55%, #332712) !important;
+  border: 4px solid #7d5f24 !important;
+}
+.product-card img { filter: sepia(.35) contrast(1.15) brightness(.96) saturate(.9) !important; mix-blend-mode: normal !important; opacity: 1 !important; object-fit: cover !important; }
+h2 { color:#f5c542 !important; text-shadow:0 2px 0 #000,0 -1px 0 rgba(255,235,180,.6),0 6px 16px rgba(0,0,0,.8) !important; }
+main img { object-fit: cover !important; }
+
+/* Responsive top bar */
+header { max-width: 100vw !important; overflow-x: clip !important; }
+header nav { flex-wrap: wrap !important; row-gap: 6px !important; }
+@media (max-width: 768px) {
+  header { padding: 6px 10px !important; }
+  header nav a { font-size: 12px !important; padding: 6px 8px !important; }
+  .site-wordmark, header [class*="wordmark"] { font-size: 16px !important; }
+  header button { font-size: 12px !important; padding: 6px 10px !important; }
+  body { font-size: 16px !important; }
+  h1 { font-size: 34px !important; line-height: 1.2 !important; }
+  .product-card h3 { font-size: 17px !important; }
+}
+@media (min-width: 769px) {
+  header nav { flex-wrap: nowrap !important; }
+}
+html, body { overflow-x: hidden !important; max-width: 100vw !important; }
+
+/* Full responsive: mobile + desktop */
+img, video { max-width: 100% !important; height: auto; }
+.product-card img { height: 100% !important; }
+@media (max-width: 768px) {
+  main { padding-left: 12px !important; padding-right: 12px !important; }
+  h1 { font-size: 32px !important; }
+  h2 { font-size: 24px !important; }
+  h3 { font-size: 19px !important; }
+  body { font-size: 16px !important; line-height: 1.7 !important; }
+  button, [role=button] { min-height: 44px !important; }
+  input, textarea, select { font-size: 16px !important; width: 100% !important; }
+  table { display: block !important; overflow-x: auto !important; }
+  .product-card { margin-bottom: 14px !important; }
+  footer { padding: 20px 12px !important; text-align: center !important; }
+}
+@media (min-width: 769px) and (max-width: 1100px) {
+  h1 { font-size: 44px !important; }
+  main { padding-left: 20px !important; padding-right: 20px !important; }
+}
+
+/* Category section: pharaonic stone + gold writing */
+a[href^="/categories"], a[href*="category"], [class*="categor"] {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(255,214,110,.18), transparent 55%),
+    repeating-linear-gradient(112deg, rgba(255,235,190,.05) 0 2px, transparent 2px 8px),
+    linear-gradient(165deg, #453a28, #1e170d 55%, #332712) !important;
+  border: 3px solid #7d5f24 !important;
+  border-radius: 16px !important;
+  color: #f5c542 !important;
+  text-shadow: 0 2px 0 #000, 0 -1px 0 rgba(255,235,180,.65), 0 4px 10px rgba(0,0,0,.8) !important;
+  box-shadow: inset 0 2px 0 rgba(255,220,130,.4), inset 0 -12px 22px rgba(0,0,0,.7), 0 14px 28px -14px rgba(0,0,0,.9) !important;
+}
+a[href^="/categories"] *, a[href*="category"] *, [class*="categor"] * {
+  color: #f5c542 !important;
+  text-shadow: 0 2px 0 #000, 0 -1px 0 rgba(255,235,180,.6) !important;
+}
+
+/* Readable font everywhere */
+body, body *, input, textarea, select, button, h1, h2, h3, .font-display, .market-hero-title, .site-wordmark, header nav a {
+  font-family: 'Cairo', system-ui, sans-serif !important;
+  letter-spacing: normal !important;
+}
+h1, h2, h3 { font-weight: 900 !important; }
+
+/* Category buttons: pharaonic frame carved in wall */
+a[href^="/store?category="] {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,214,110,.22), transparent 60%),
+    repeating-linear-gradient(112deg, rgba(255,235,190,.06) 0 2px, transparent 2px 8px),
+    linear-gradient(165deg, #4a3d27, #211809 60%, #382b14) !important;
+  border: 4px solid #8a6a28 !important;
+  outline: 2px solid rgba(245,197,66,.45) !important;
+  outline-offset: -9px !important;
+  border-radius: 18px !important;
+  box-shadow: inset 0 3px 0 rgba(255,225,150,.5), inset 0 -16px 28px rgba(0,0,0,.8), inset 12px 0 24px rgba(0,0,0,.5), inset -12px 0 24px rgba(0,0,0,.5), 0 16px 30px -14px rgba(0,0,0,.95) !important;
+  padding: 10px !important;
+  transition: transform .2s ease, box-shadow .2s ease !important;
+}
+a[href^="/store?category="]:hover {
+  transform: translateY(-3px) !important;
+  box-shadow: inset 0 3px 0 rgba(255,225,150,.7), inset 0 -16px 28px rgba(0,0,0,.8), 0 22px 36px -14px rgba(245,197,66,.35) !important;
+}
+a[href^="/store?category="] img {
+  filter: drop-shadow(0 3px 0 rgba(0,0,0,.9)) drop-shadow(0 -1px 0 rgba(255,235,180,.55)) !important;
+}
+#ds-cat-grid a { background: none !important; border: none !important; outline: none !important; box-shadow: none !important; }
+#ds-cat-grid a, a[href^="/store?category="] { background: transparent !important; border: none !important; outline: none !important; box-shadow: none !important; }
+#ds-cat-grid img { filter: none !important; }
+#ds-cat-grid { display:flex !important; flex-wrap:wrap !important; justify-content:center !important; align-items:center !important; }
+#ds-cat-grid a { flex:0 0 auto !important; }
